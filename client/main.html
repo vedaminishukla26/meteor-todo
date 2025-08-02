@@ -1,0 +1,92 @@
+<template name="App">
+    <div class="app">
+      <header>
+        <h1>📝 My Todo App</h1>
+        <p>Built with Meteor & Blaze</p>
+      </header>
+
+      {{> taskForm}}
+      {{> categoryFilter}}
+      {{> taskStats}}
+      {{> tasksList}}
+    </div>
+  </template>
+  
+  <template name="taskForm">
+    <div class="task-form">
+      <form class="new-task">
+        <input type="text" name="text" placeholder="Add a new task..." class="task-input" required>
+        <select name="category" class="category-select">
+          <option value="Personal">Personal</option>
+          <option value="Work">Work</option>
+          <option value="Urgent">Urgent</option>
+        </select>
+        <button type="submit" class="add-btn">Add Task</button>
+      </form>
+    </div>
+  </template>
+  
+  <template name="categoryFilter">
+    <div class="category-filter">
+      <span>Filter by category: </span>
+      {{#each categories}}
+        <button class="filter-btn {{#if isSelected}}active{{/if}}" data-category="{{name}}">
+          {{name}}
+        </button>
+      {{/each}}
+    </div>
+  </template>
+  
+  <template name="taskStats">
+    <div class="task-stats">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">{{totalTasks}}</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{completedTasks}}</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{remainingTasks}}</span>
+          <span class="stat-label">Remaining</span>
+        </div>
+      </div>
+    </div>
+  </template>
+  
+  <template name="tasksList">
+    <div class="tasks-container">
+      {{#if isLoading}}
+        <div class="loading">
+          <p>Loading tasks...</p>
+        </div>
+      {{else if hasNoTasks}}
+        <div class="no-tasks">
+          <p>🎉 No tasks yet! Add one above to get started.</p>
+        </div>
+      {{else}}
+        <ul class="tasks-list sortable-list">
+          {{#each tasks}}
+            {{> task}}
+          {{/each}}
+        </ul>
+      {{/if}}
+    </div>
+  </template>
+  
+  <template name="task">
+    <li class="task {{#if completed}}completed{{/if}}" data-id="{{_id}}">
+      <div class="drag-handle" title="Drag to reorder">⋮⋮</div>
+      <div class="task-content">
+        <label class="task-checkbox">
+          <input type="checkbox" checked="{{completed}}" class="toggle-completed">
+          <span class="checkmark"></span>
+        </label>
+        <span class="task-text">{{text}}</span>
+        <span class="task-category" data-category="{{category}}">{{category}}</span>
+      </div>
+      <button class="delete-btn" title="Delete task">×</button>
+    </li>
+  </template> 
